@@ -48,46 +48,31 @@ class Template(object):
         self.post_processors = list()
 
     def add_description(self, description):
-        self.description = description
+        pass
 
     def add_min_packer_version(self, min_packer_version):
-        self.min_packer_version = min_packer_version
+        pass
 
     def handle_duplicate_key(self, key):
         raise ValueError('duplicate key "%s" detected' % key)
 
     def _update(self, c, values):
-        if isinstance(c, list):
-            if isinstance(values, list):
-                c.extend(values)
-            else:
-                c.append(values)
-        elif isinstance(c, dict): # pragma: no branch
-            if isinstance(values, list):
-                for v in values:
-                    if v.title in c:
-                        self.handle_duplicate_key(v.title)
-                    c[v.title] = v
-            else:
-                if values.title in c:
-                    self.handle_duplicate_key(values.title)
-                c[values.title] = values
-        return values
+        pass
 
     def add_variable(self, variable):
-        return self._update(self.variables, variable)
+        pass
 
     def add_sensitive_variable(self, variable):
-        return self._update(self.sensitive_variables, variable)
+        pass
 
     def add_builder(self, builder):
-        return self._update(self.builders, builder)
+        pass
 
     def add_provisioner(self, provisioner):
-        return self._update(self.provisioners, provisioner)
+        pass
 
     def add_post_processor(self, post_processor):
-        return self._update(self.post_processors, post_processor)
+        pass
 
     def to_dict(self):
         t = {}
@@ -109,5 +94,4 @@ class Template(object):
         return encode_to_dict(t)
 
     def to_json(self, indent=2, sort_keys=True, separators=(',', ': ')):
-        return json.dumps(self.to_dict(), indent=indent,
-                          sort_keys=sort_keys, separators=separators)
+        pass

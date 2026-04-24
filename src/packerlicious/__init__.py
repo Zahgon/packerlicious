@@ -38,7 +38,7 @@ class PackerVariable(AWSHelperFn):
         self.data = self.getdata(data)
 
     def ref(self):
-        return Ref(self)
+        pass
 
     Ref = ref
 

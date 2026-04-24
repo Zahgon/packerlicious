@@ -38,11 +38,7 @@ def integer(x):
 
 def integer_range(minimum_val, maximum_val):
     def integer_range_checker(x):
-        i = int(x)
-        if i < minimum_val or i > maximum_val:
-            raise ValueError('Integer must be between %d and %d' % (
-                minimum_val, maximum_val))
-        return x
+        pass
 
     return integer_range_checker
 
@@ -198,11 +194,7 @@ def exactly_one(class_name, properties, conditionals):
 
 def string_list_item(allowed_values):
     def string_list_item_checker(x):
-        s = str(x)
-        if s in allowed_values:
-            return s
-        raise ValueError('String must be one of following: %s' %
-                         ', '.join(str(j) for j in allowed_values))
+        pass
 
     return string_list_item_checker
 
@@ -210,22 +202,6 @@ def string_list_item(allowed_values):
 def jagged_array(expected_type):
     def jagged_array_checker(x):
         # ensure outer list is present
-        if not isinstance(x, list):
-            raise ValueError("%r is not a valid array of array of %r" % (x, expected_type))
-
-        try:
-            l = list(x)
-            for sub_list in l:
-                # ensure inner sublist also exists
-                if not isinstance(sub_list, list):
-                    raise ValueError("%r is not a valid array of array of %r" % (x, expected_type))
-
-                for value in sub_list:
-                    if not isinstance(value, expected_type):
-                        raise TypeError
-
-            return l
-        except(ValueError, TypeError):
-            raise ValueError("%r is not a valid array of array of %r" % (x, expected_type))
+        pass
 
     return jagged_array_checker
